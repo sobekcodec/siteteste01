@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitMulher - Academia Feminina | Lançamento Exclusivo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff6b9d" width="1200" height="600"/><rect fill="%23c44569" x="300" y="200" width="600" height="300" rx="50"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff1493;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 10px 30px rgba(255,20,147,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,20,147,0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #c44569;
+        }
+
+        /* Login/Cadastro */
+        .auth-section {
+            background: #f8f9fa;
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .auth-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .auth-form h3 {
+            color: #c44569;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,107,157,0.4);
+        }
+
+        /* Horários */
+        .schedule {
+            background: white;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .schedule-card {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255,107,157,0.3);
+        }
+
+        .time {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Localização */
+        .location {
+            background: #f8f9fa;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .map-placeholder {
+            background: #ddd;
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .address-info h3 {
+            color: #c44569;
+            margin-bottom: 1rem;
+        }
+
+        .address-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Planos Personal */
+        .plans {
+            background: white;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .plan-card {
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b9d;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .plan-card.featured {
+            border-color: #ff1493;
+            background: linear-gradient(135deg, #fff5f8, #ffeef4);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            color: #c44569;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .plan-features li i {
+            color: #ff6b9d;
+            margin-right: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .auth-container,
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i> FitMulher
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#cadastro">Cadastro</a></li>
+                <li><a href="#horarios">Horários</a></li>
+                <li><a href="#local">Local</a></li>
+                <li><a href="#planos">Planos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>FitMulher</h1>
+                <p>Seu corpo, sua força, nossa academia! 
+                <br><strong>LANÇAMENTO ESPECIAL - 50% OFF no 1º mês!</strong></p>
+                <a href="#cadastro" class="cta-button">Quero me Inscrever Agora!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cadastro/Login -->
+    <section id="cadastro" class="auth-section">
+        <div class="container">
+            <h2 class="section-title">Cadastre-se Agora</h2>
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h3><i class="fas fa-user-plus"></i> Novo Cadastro</h3>
+                    <form id="cadastroForm">
+                        <div class="form-group">
+                            <label>Nome Completo</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="tel" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Senha</label>
+                            <input type="password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-check"></i> Garantir Minha Vaga
+                        </button>
+                    </form>
+                </div>
+                <div class="auth-form">
+                    <h3><i class="fas fa-sign-in-alt"></i> Já sou Aluna</h3>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Senha</label>
+                            <input type="password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-arrow-right"></i> Entrar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horários -->
+    <section id="horarios" class="schedule">
+        <div class="container">
+            <h2 class="section-title">Nossos Horários</h2>
+            <div class="schedule-grid">
+                <div class="schedule-card">
+                    <div class="time">Segunda - Sexta</div>
+                    <div>06:00 - 22:00</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="time">Sábado</div>
+                    <div>08:00 - 18:00</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="time">Domingo</div>
+                    <div>09:00 - 14:00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section id="local" class="location">
+        <div class="container">
+            <h2 class="section-title">Onde Estamos</h2>
+            <div class="location-content">
+                <div class="address-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Rua das Flores, 123</h3>
+                    <div class="address-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bairro Centro - São Paulo/SP</span>
+                    </div>
+                    <div class="address-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(11) 99999-9999</span>
+                    </div>
+                    <div class="address-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Estacionamento Gratuito</span>
+                    </div>
+                    <div class="address-item">
+                        <i class="fas fa-wheelchair"></i>
+                        <span>Acessível para PCD</span>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: #ff6b9d;"></i>
+                    <div>🗺️ Google Maps aqui</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos Personal -->
+    <section id="planos" class="plans">
+        <div class="container">
+            <h2 class="section-title">Planos Personal Trainer</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <h3>Básico</h3>
+                    <div class="plan-price">R$ 199<span>/mês</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Acesso Ilimitado</li>
+                        <li><i class="fas fa-check"></i> 4 Aulas Personal</li>
+                        <li><i class="fas fa-check"></i> Avaliação Corporal</li>
+                        <li><i class="fas fa-check"></i> App de Treinos</li>
+                    </ul>
+                    <a href="#cadastro" class="cta-button" style="margin-top: 1rem; display: inline-block;">Escolher Plano</a>
+                </div>
+                <div class="plan-card featured">
+                    <div style="background: #ff1493; color: white; padding: 0.5rem; border-radius: 20px; margin: -20px -20px 20px;">🔥 MAIS ESCOLHIDO</div>
+                    <h3>Premium</h3>
+                    <div class="plan-price">R$ 299<span>/mês</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Tudo do Básico</li>
+                        <li><i class="fas fa-check"></i> 8 Aulas Personal</li>
+                        <li><i class="fas fa-check"></i> Nutricionista</li>
+                        <li><i class="fas fa-check"></i> Suplementos 10% OFF</li>
+                        <li><i class="fas fa-check"></i> Acompanhamento VIP</li>
+                    </ul>
+                    <a href="#cadastro" class="cta-button" style="margin-top: 1rem; display: inline-block;">Quero o Premium!</a>
+                </div>
+                <div class="plan-card">
+                    <h3>Elite</h3>
+                    <div class="plan-price">R$ 499<span>/mês</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Tudo do Premium</li>
+                        <li><i class="fas fa-check"></i> 12 Aulas Personal</li>
+                        <li><i class="fas fa-check"></i> Plano Nutricional Personalizado</li>
+                        <li><i class="fas fa-check"></i> Massagem 1x/semana</li>
+                        <li><i class="fas fa-check"></i> Consultas Médicas</li>
+                    </ul>
+                    <a href="#cadastro" class="cta-button" style="margin-top: 1rem; display: inline-block;">Quero ser Elite!</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FitMulher - Transformando corpos e vidas. <i class="fas fa-heart" style="color: #ff1493;"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault
